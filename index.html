@@ -1,8 +1,3 @@
-Updated the INQUIRY policy to strictly **`PayPal payments only.`** (removed the `for USD transactions` wording).
-
-### Complete Updated `index.html`
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -187,22 +182,10 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;vertical-align:middle;margin-left:6px}
 .eq i{display:block;width:2px;height:3px;background:currentColor;transition:height .08s}
 
-.mq-top{
-  position:fixed;top:41px;left:0;right:0;z-index:55;
-  display:flex;overflow:hidden;white-space:nowrap;
-  border-bottom:1px solid var(--line);
-  background:rgba(5,5,5,.92);
-  padding:7px 0;color:var(--dim);
-  font-size:10px;letter-spacing:.16em;
-  pointer-events:none;
-}
-.mq-top span{flex:none;padding-right:2ch;animation:mqRev 24s linear infinite}
-@keyframes mqRev{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-
 .hero{
   position:relative;isolation:isolate;overflow:hidden;
   min-height:100vh;
-  padding:calc(84px + var(--pad)) var(--pad) var(--pad);
+  padding:calc(52px + var(--pad)) var(--pad) var(--pad);
   display:grid;
   grid-template-rows:auto 1fr auto;
   border-bottom:1px solid var(--line);
@@ -214,7 +197,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 }
 
 .hud-dots{
-  position:absolute;top:72px;left:var(--gutter);z-index:3;
+  position:absolute;top:52px;left:var(--gutter);z-index:3;
   display:grid;grid-template-columns:repeat(14,4px);gap:4px;
   opacity:.75;pointer-events:none;
 }
@@ -223,7 +206,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .hud-dots span:nth-child(7n+3){background:var(--red)}
 
 .hud-table{
-  position:absolute;top:72px;right:var(--gutter);z-index:3;
+  position:absolute;top:52px;right:var(--gutter);z-index:3;
   width:min(250px,38vw);
   font-size:9px;letter-spacing:.1em;color:var(--dim);
   pointer-events:none;
@@ -284,7 +267,7 @@ h1{
 .tag b{color:var(--red)}
 
 .hud-data{
-  position:absolute;right:var(--gutter);top:166px;bottom:auto;z-index:4;
+  position:absolute;right:var(--gutter);top:144px;bottom:auto;z-index:4;
   font-size:8px;line-height:1.35;color:var(--dim);text-align:left;
   width:160px;pointer-events:none;opacity:.85;
 }
@@ -402,7 +385,7 @@ footer b::before{
   .hud-table{width:150px;font-size:8px}
   .hud-dots{grid-template-columns:repeat(9,3px)}
   .hud-data{display:none}
-  .hero{padding-top:calc(76px + var(--pad))}
+  .hero{padding-top:calc(48px + var(--pad))}
   .hero-center{padding-top:14vh}
   h1{font-size:clamp(68px,21vw,150px)}
   .promo-row{grid-template-columns:1fr;gap:6px}
@@ -472,11 +455,6 @@ body.locked main{opacity:0;transform:translateY(48px)}
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
   </div>
-</div>
-
-<div class="mq-top" aria-hidden="true">
-  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 2K RBX //</span>
-  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 2K RBX //</span>
 </div>
 
 <main>
@@ -683,7 +661,144 @@ body.locked main{opacity:0;transform:translateY(48px)}
 </div>
 
 <script>
-/* Animated Intro Background Canvas */
+/* =========================================================
+   1. ISOLATED INTRO AUDIO (Soft Cinematic Ambient Chime)
+   ========================================================= */
+const IntroAudio = (() => {
+  let ctx = null;
+  let played = false;
+  let listenersAttached = false;
+
+  function fireChime() {
+    if (played || !ctx || ctx.state !== 'running') return;
+    played = true;
+
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.value = 0.55;
+    master.connect(ctx.destination);
+
+    const lpf = ctx.createBiquadFilter();
+    lpf.type = 'lowpass';
+    lpf.frequency.value = 920;
+    lpf.Q.value = 0.4;
+    lpf.connect(master);
+
+    const warmNotes = [73.42, 110.0];
+    warmNotes.forEach((f, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.11 - i * 0.03, now + 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+      o.connect(g);
+      g.connect(lpf);
+      o.start(now);
+      o.stop(now + 2.0);
+    });
+
+    const padNotes = [146.83, 220.0, 329.63, 349.23];
+    padNotes.forEach((f, i) => {
+      const t = now + 0.22 + i * 0.05;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.045 - i * 0.006, t + 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.0);
+      o.connect(g);
+      g.connect(lpf);
+      o.start(t);
+      o.stop(t + 2.05);
+    });
+
+    const chimeNotes = [
+      [587.33, 1.15],
+      [440.00, 1.32],
+      [349.23, 1.49],
+      [293.66, 1.66]
+    ];
+    chimeNotes.forEach(([f, delay], i) => {
+      const t = now + delay;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.055 - i * 0.008, t + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+      o.connect(g);
+      g.connect(lpf);
+      o.start(t);
+      o.stop(t + 1.2);
+    });
+
+    const air = ctx.createOscillator();
+    const airG = ctx.createGain();
+    air.type = 'sine';
+    air.frequency.setValueAtTime(880, now + 1.2);
+    air.frequency.exponentialRampToValueAtTime(440, now + 2.25);
+    airG.gain.setValueAtTime(0.0001, now + 1.2);
+    airG.gain.linearRampToValueAtTime(0.03, now + 1.45);
+    airG.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
+    air.connect(airG);
+    airG.connect(lpf);
+    air.start(now + 1.2);
+    air.stop(now + 2.4);
+  }
+
+  function tryPlay() {
+    if (played) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => {
+        if (ctx.state === 'running') fireChime();
+      }).catch(() => {});
+    } else if (ctx.state === 'running') {
+      fireChime();
+    }
+  }
+
+  function attachGestureUnlock() {
+    if (listenersAttached) return;
+    listenersAttached = true;
+    const events = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll'];
+    events.forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (document.getElementById('intro')) tryPlay();
+      }, { passive: true, once: true });
+    });
+  }
+
+  function init() {
+    attachGestureUnlock();
+    setTimeout(tryPlay, 80);
+    setTimeout(tryPlay, 280);
+
+    setTimeout(() => {
+      document.body.classList.remove('locked');
+      const intro = document.getElementById('intro');
+      if (intro) intro.remove();
+      setTimeout(() => {
+        if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {});
+        ctx = null;
+      }, 1300);
+    }, 2300);
+  }
+
+  return { init };
+})();
+
+IntroAudio.init();
+
+/* =========================================================
+   2. INTRO BACKGROUND CANVAS
+   ========================================================= */
 (function initGateCanvas(){
   const canvas = document.getElementById('gateCanvas');
   if (!canvas) return;
@@ -744,7 +859,9 @@ body.locked main{opacity:0;transform:translateY(48px)}
   requestAnimationFrame(draw);
 })();
 
-/* Plus (+) Cursor */
+/* =========================================================
+   3. PLUS (+) CURSOR
+   ========================================================= */
 (function initPlusCursor(){
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   document.documentElement.classList.add('fine');
@@ -773,19 +890,15 @@ body.locked main{opacity:0;transform:translateY(48px)}
   requestAnimationFrame(loop);
 })();
 
+/* =========================================================
+   4. MAIN PAGE SOUND ENGINE (Music Switch + Always-On SFX)
+   ========================================================= */
 const SoundEngine = (() => {
   let ctx = null;
   let sfxGain = null;
   let musicGain = null;
   let warmFilter = null;
   let musicEnabled = false;
-  let introPending = false;
-
-  let gateReady = false;
-  let gateGain = null;
-  let gateFilter = null;
-  let gateTimer = null;
-  let gateStep = 0;
 
   let eqBars = [];
   let chordTimer = null;
@@ -817,208 +930,8 @@ const SoundEngine = (() => {
     init();
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
-    if (introPending && document.getElementById('intro')) {
-      introPending = false;
-      setTimeout(() => {
-        if (ctx && ctx.state === 'running') fireIntroChime();
-      }, 30);
-    }
   }
 
-  /* ===== Intro Boot Chime ===== */
-  function fireIntroChime() {
-    if (!ctx || ctx.state !== 'running') return;
-    const now = ctx.currentTime + 0.02;
-
-    const sub = ctx.createOscillator();
-    const subG = ctx.createGain();
-    sub.type = 'sine';
-    sub.frequency.setValueAtTime(73.42, now);
-    sub.frequency.exponentialRampToValueAtTime(36.71, now + 0.6);
-    subG.gain.setValueAtTime(0.0001, now);
-    subG.gain.linearRampToValueAtTime(0.2, now + 0.02);
-    subG.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
-    sub.connect(subG);
-    subG.connect(sfxGain);
-    sub.start(now);
-    sub.stop(now + 1.0);
-
-    const notes = [293.66, 440, 587.33, 880, 1174.66];
-    notes.forEach((f, i) => {
-      const t = now + 0.14 + i * 0.085;
-      const o = ctx.createOscillator();
-      const o2 = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sine';
-      o2.type = 'triangle';
-      o.frequency.setValueAtTime(f, t);
-      o2.frequency.setValueAtTime(f * 2, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.09, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
-      o.connect(g);
-      o2.connect(g);
-      g.connect(sfxGain);
-      o.start(t); o2.start(t);
-      o.stop(t + 1.05); o2.stop(t + 1.05);
-    });
-
-    const sh = ctx.createOscillator();
-    const shG = ctx.createGain();
-    sh.type = 'sine';
-    sh.frequency.setValueAtTime(1760, now + 0.5);
-    shG.gain.setValueAtTime(0.0001, now + 0.5);
-    shG.gain.linearRampToValueAtTime(0.035, now + 0.58);
-    shG.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
-    sh.connect(shG);
-    shG.connect(sfxGain);
-    sh.start(now + 0.5);
-    sh.stop(now + 2.0);
-  }
-
-  function playIntroChime() {
-    init();
-    if (!ctx) return;
-    if (ctx.state === 'running') {
-      fireIntroChime();
-      return;
-    }
-    introPending = true;
-    ctx.resume().then(() => {
-      if (ctx.state === 'running' && introPending) {
-        introPending = false;
-        fireIntroChime();
-      }
-    }).catch(() => {});
-  }
-
-  /* Consistent Calm Gate Beat (60 BPM) */
-  function gateSoftSub(t, freq) {
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    const f = ctx.createBiquadFilter();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(freq, t);
-    f.type = 'lowpass';
-    f.frequency.setValueAtTime(185, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.19, t + 0.22);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.75);
-    o.connect(f);
-    f.connect(g);
-    g.connect(gateFilter);
-    o.start(t);
-    o.stop(t + 1.8);
-  }
-
-  function gateSoftThump(t) {
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(62, t);
-    o.frequency.exponentialRampToValueAtTime(35, t + 0.26);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.2, t + 0.035);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
-    o.connect(g);
-    g.connect(gateFilter);
-    o.start(t);
-    o.stop(t + 0.48);
-  }
-
-  function gateGlassPing(t, freq) {
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.028, t + 0.09);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
-    o.connect(g);
-    g.connect(gateFilter);
-    o.start(t);
-    o.stop(t + 2.2);
-  }
-
-  function gateCalmChord(t, freqs) {
-    freqs.forEach((freq, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.055 - i * 0.009, t + 0.95);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 5.4);
-      o.connect(g);
-      g.connect(gateFilter);
-      o.start(t);
-      o.stop(t + 5.5);
-    });
-  }
-
-  function startGateBeat() {
-    init();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume();
-    if (gateReady) return;
-    gateReady = true;
-
-    gateGain = ctx.createGain();
-    gateGain.gain.setValueAtTime(0.86, ctx.currentTime);
-    gateGain.connect(ctx.destination);
-
-    gateFilter = ctx.createBiquadFilter();
-    gateFilter.type = 'lowpass';
-    gateFilter.frequency.value = 700;
-    gateFilter.Q.value = 0.5;
-    gateFilter.connect(gateGain);
-
-    const chords = [
-      [146.83, 220.0, 349.23, 440.0],
-      [130.81, 196.0, 329.63, 392.0],
-      [116.54, 174.61, 293.66, 349.23],
-      [110.0, 164.81, 261.63, 329.63]
-    ];
-    const bass = [73.42, 65.41, 58.27, 55.0];
-    const pingNotes = [587.33, 698.46, 880.0, 1046.5];
-    const stepMs = (60 / 60 / 4) * 1000;
-
-    gateStep = 0;
-    clearInterval(gateTimer);
-    gateTimer = setInterval(() => {
-      if (!gateReady || !ctx || ctx.state !== 'running') return;
-      const t = ctx.currentTime + 0.02;
-      const step = gateStep;
-
-      if (step % 64 === 0) {
-        const idx = Math.floor(step / 64) % chords.length;
-        gateCalmChord(t, chords[idx]);
-      }
-
-      const s = step % 32;
-      if (s === 0) {
-        const idx = Math.floor(step / 32) % bass.length;
-        gateSoftSub(t, bass[idx]);
-      }
-      if (s === 0 || s === 16) gateSoftThump(t);
-      if (s === 12 || s === 28) {
-        gateGlassPing(t, pingNotes[Math.floor(Math.random() * pingNotes.length)]);
-      }
-
-      gateStep++;
-    }, stepMs);
-  }
-
-  function stopGateBeat() {
-    gateReady = false;
-    clearInterval(gateTimer);
-    if (ctx && gateGain) {
-      gateGain.gain.cancelScheduledValues(ctx.currentTime);
-      gateGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
-    }
-  }
-
-  /* Main Site Beat (76 BPM) */
   function playWarmChord(t, freqs) {
     freqs.forEach((freq, i) => {
       const o = ctx.createOscillator();
@@ -1131,7 +1044,6 @@ const SoundEngine = (() => {
     }, stepMs);
   }
 
-  /* SFX Always On */
   function pulseEq() {
     eqBars.forEach((b) => {
       b.style.height = (4 + Math.random() * 7).toFixed(0) + 'px';
@@ -1208,10 +1120,6 @@ const SoundEngine = (() => {
   window.__soundEngine = {
     setMusicEnabled,
     unlockSfx,
-    playIntroChime,
-    startGateBeat,
-    stopGateBeat,
-    get gateReady() { return gateReady; },
     get musicEnabled() { return musicEnabled; },
     playHover,
     playClick,
@@ -1221,7 +1129,6 @@ const SoundEngine = (() => {
   return window.__soundEngine;
 })();
 
-/* Unlock SFX immediately on first gesture anywhere */
 ['pointerdown','pointermove','keydown','touchstart','scroll'].forEach(evt => {
   window.addEventListener(evt, () => SoundEngine.unlockSfx(), { passive: true, once: true });
 });
@@ -1257,6 +1164,9 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
   });
 });
 
+/* =========================================================
+   5. HERO SIGNAL CANVAS
+   ========================================================= */
 (function initSignalCanvas() {
   const canvas = document.getElementById('signalCanvas');
   const ctx = canvas.getContext('2d');
@@ -1439,17 +1349,6 @@ let seen=false;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(glo
   const W=globe.width=globe.clientWidth,H=globe.height=globe.clientHeight,R=Math.min(W,H)*.48,c=Math.cos(t/5000),q=Math.sin(t/5000);
   pts.forEach(([x,y,z],i)=>{const red=i%89===0,k=red?5:2;gx.fillStyle=red?'#ff1e1e':`rgba(255,255,255,${(x*q+z*c+1.2)/3})`;gx.fillRect(W/2+(x*c-z*q)*R,H/2+y*R,k,k)});
 })(0);
-
-/* Intro sequence: auto-lifts + boot chime */
-(()=>{
-  setTimeout(() => SoundEngine.playIntroChime(), 90);
-  setTimeout(() => document.body.classList.remove('locked'), 1200);
-  setTimeout(() => {
-    const intro = document.getElementById('intro');
-    if (intro) intro.remove();
-  }, 2300);
-})();
 </script>
 </body>
 </html>
-```
