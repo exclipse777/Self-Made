@@ -48,7 +48,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .hud-brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700}
 .hud-dot{width:7px;height:7px;background:var(--red);display:inline-block;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.hud-right{display:flex;align-items:center;gap:14px}
+.hud-right{display:flex;align-items:center;gap:12px}
 .audio-btn{
   background:none;border:1px solid var(--fg);color:var(--fg);
   font:700 10px 'Space Mono',monospace;letter-spacing:.12em;
@@ -60,10 +60,23 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;vertical-align:middle;margin-left:6px}
 .eq i{display:block;width:2px;height:3px;background:currentColor;transition:height .08s}
 
+/* Top Fixed Marquee Strip */
+.mq-top{
+  position:fixed;top:41px;left:0;right:0;z-index:55;
+  display:flex;overflow:hidden;white-space:nowrap;
+  border-bottom:1px solid var(--line);
+  background:rgba(5,5,5,.92);
+  padding:7px 0;color:var(--dim);
+  font-size:10px;letter-spacing:.16em;
+  pointer-events:none;
+}
+.mq-top span{flex:none;padding-right:2ch;animation:mqRev 24s linear infinite}
+@keyframes mqRev{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
 .hero{
   position:relative;isolation:isolate;overflow:hidden;
   min-height:100vh;
-  padding:calc(58px + var(--pad)) var(--pad) var(--pad);
+  padding:calc(84px + var(--pad)) var(--pad) var(--pad);
   display:grid;
   grid-template-rows:auto 1fr auto;
   border-bottom:1px solid var(--line);
@@ -75,7 +88,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 }
 
 .hud-dots{
-  position:absolute;top:58px;left:var(--gutter);z-index:3;
+  position:absolute;top:72px;left:var(--gutter);z-index:3;
   display:grid;grid-template-columns:repeat(14,4px);gap:4px;
   opacity:.75;pointer-events:none;
 }
@@ -84,7 +97,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .hud-dots span:nth-child(7n+3){background:var(--red)}
 
 .hud-table{
-  position:absolute;top:58px;right:var(--gutter);z-index:3;
+  position:absolute;top:72px;right:var(--gutter);z-index:3;
   width:min(250px,38vw);
   font-size:9px;letter-spacing:.1em;color:var(--dim);
   pointer-events:none;
@@ -159,7 +172,7 @@ h1{
 .tag b{color:var(--red)}
 
 .hud-data{
-  position:absolute;right:var(--gutter);top:152px;bottom:auto;z-index:4;
+  position:absolute;right:var(--gutter);top:166px;bottom:auto;z-index:4;
   font-size:8px;line-height:1.35;color:var(--dim);text-align:left;
   width:160px;pointer-events:none;opacity:.85;
 }
@@ -222,7 +235,7 @@ h3{font-size:clamp(26px,3.6vw,42px);margin-bottom:10px}
 
 .btn{
   display:block;border:1px solid var(--line);padding:10px 12px;margin-top:8px;
-  font-size:11px;overflow-wrap:anywhere;
+  font-size:11px;letter-spacing:.08em;overflow-wrap:anywhere;
   transition:.16s;background:#050505;
 }
 .btn b{color:var(--fg)}
@@ -249,7 +262,6 @@ button.btn{width:100%;background:#050505;color:inherit;text-align:left;cursor:po
 .rate-box{display:flex;flex-direction:column;gap:4px}
 .big{font-size:clamp(56px,12vw,164px);letter-spacing:-.01em}
 
-/* Promotions Terms / Policy HUD Block */
 .promo-terms{
   margin-top:32px;
   border-top:1px solid var(--line);
@@ -301,7 +313,8 @@ footer b::before{
   .hud-table{width:150px;font-size:8px}
   .hud-dots{grid-template-columns:repeat(9,3px)}
   .hud-data{display:none}
-  .hero-center{padding-top:16vh}
+  .hero{padding-top:calc(76px + var(--pad))}
+  .hero-center{padding-top:14vh}
   h1{font-size:clamp(68px,21vw,150px)}
   .promo-row{grid-template-columns:1fr;gap:6px}
 }
@@ -327,6 +340,12 @@ footer b::before{
   </div>
 </div>
 
+<!-- Top Scrolling Marquee -->
+<div class="mq-top" aria-hidden="true">
+  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 1K RBX //</span>
+  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 1K RBX //</span>
+</div>
+
 <main>
   <header class="hero" id="top">
     <canvas id="signalCanvas" aria-hidden="true"></canvas>
@@ -337,7 +356,7 @@ footer b::before{
     <div class="hud-table" aria-hidden="true">
       <div class="hud-table-row"><span></span><span></span><span></span><span></span></div>
       <div class="hud-table-row"><span></span><span></span><span></span><span></span></div>
-      <div class="hud-table-note">REV.04 // MONOCHROME // $25 USD OR 10K RBX</div>
+      <div class="hud-table-note">REV.04 // MONOCHROME // $15 USD OR 1K RBX</div>
     </div>
 
     <div class="vert-left" aria-hidden="true">WARNING // <span>SELF-MADE</span></div>
@@ -355,7 +374,7 @@ footer b::before{
 
       <div class="hero-sub">
         <p class="tag"><b>CONTENT CREATOR</b> // ROBLOX // AND OTHER GAMES</p>
-        <p class="lab">PROMO: <b>$25 USD OR 10K ROBUX</b></p>
+        <p class="lab">PROMO: <b>$15 USD OR 1K ROBUX</b></p>
       </div>
     </div>
 
@@ -382,7 +401,6 @@ footer b::before{
     <h2>GAMES</h2>
     <div class="grid">
 
-      <!-- 02.1 Kizuna High -->
       <article class="card r">
         <div class="ph" tabindex="0">
           <div class="q" aria-hidden="true"><span class="g" data-t="?">?</span></div>
@@ -392,14 +410,13 @@ footer b::before{
         <p class="lab">[02.1] // ROBLOX HUB</p>
         <h3>KIZUNA HIGH</h3>
         <a class="btn" data-sfx href="https://www.roblox.com/games/79285429406839/KIZUNA" target="_blank" rel="noopener noreferrer">
-          <b>ROBLOX ↗</b> roblox.com/games/79285429406839/KIZUNA
+          <b>ROBLOX ↗</b>
         </a>
         <a class="btn" data-sfx href="https://discord.gg/kizunahigh" target="_blank" rel="noopener noreferrer">
-          <b>DISCORD ↗</b> discord.gg/kizunahigh
+          <b>DISCORD ↗</b>
         </a>
       </article>
 
-      <!-- 02.2 Tokyo High -->
       <article class="card r">
         <div class="ph" tabindex="0">
           <div class="q" aria-hidden="true"><span class="g" data-t="?">?</span></div>
@@ -409,14 +426,13 @@ footer b::before{
         <p class="lab">[02.2] // DARK ANIME</p>
         <h3>TOKYO HIGH</h3>
         <a class="btn" data-sfx href="https://www.roblox.com/games/102564231955705/Tokyo-High" target="_blank" rel="noopener noreferrer">
-          <b>ROBLOX ↗</b> roblox.com/games/102564231955705/Tokyo-High
+          <b>ROBLOX ↗</b>
         </a>
         <a class="btn" data-sfx href="https://discord.com/invite/tokyohigh" target="_blank" rel="noopener noreferrer">
-          <b>DISCORD ↗</b> discord.com/invite/tokyohigh
+          <b>DISCORD ↗</b>
         </a>
       </article>
 
-      <!-- 02.3 Deadfall -->
       <article class="card r">
         <div class="ph" tabindex="0">
           <div class="q" aria-hidden="true"><span class="g" data-t="?">?</span></div>
@@ -426,14 +442,13 @@ footer b::before{
         <p class="lab">[02.3] // SURVIVAL HORROR</p>
         <h3>DEADFALL</h3>
         <a class="btn" data-sfx href="https://www.roblox.com/games/109967035073418/Deadfall" target="_blank" rel="noopener noreferrer">
-          <b>ROBLOX ↗</b> roblox.com/games/109967035073418/Deadfall
+          <b>ROBLOX ↗</b>
         </a>
         <a class="btn" data-sfx href="https://discord.gg/FZhM2snwqH" target="_blank" rel="noopener noreferrer">
-          <b>DISCORD ↗</b> discord.gg/FZhM2snwqH
+          <b>DISCORD ↗</b>
         </a>
       </article>
 
-      <!-- 02.4 Rogues (WIP) -->
       <article class="card r">
         <div class="ph" tabindex="0">
           <div class="q" aria-hidden="true"><span class="g" data-t="?">?</span></div>
@@ -443,11 +458,10 @@ footer b::before{
         <p class="lab">[02.4] // DEVELOPMENT WIP</p>
         <h3>ROGUES (WIP)</h3>
         <a class="btn" data-sfx href="https://discord.gg/KDbPM9vPvU" target="_blank" rel="noopener noreferrer">
-          <b>DISCORD ↗</b> discord.gg/KDbPM9vPvU
+          <b>DISCORD ↗</b>
         </a>
       </article>
 
-      <!-- 02.5 ZANSHIN -->
       <article class="card r">
         <div class="ph" tabindex="0">
           <div class="q" aria-hidden="true"><span class="g" data-t="?">?</span></div>
@@ -456,14 +470,13 @@ footer b::before{
         <p class="lab">[02.5] // ALPHA DIVISION</p>
         <h3>ZANSHIN (斬神)</h3>
         <a class="btn" data-sfx href="https://www.roblox.com/games/119277277069790/ZANSHIN" target="_blank" rel="noopener noreferrer">
-          <b>ROBLOX ↗</b> roblox.com/games/119277277069790/ZANSHIN
+          <b>ROBLOX ↗</b>
         </a>
         <a class="btn" data-sfx href="https://discord.gg/9vCNUsM6K9" target="_blank" rel="noopener noreferrer">
-          <b>DISCORD ↗</b> discord.gg/9vCNUsM6K9
+          <b>DISCORD ↗</b>
         </a>
       </article>
 
-      <!-- 02.6 Open Slot -->
       <article class="card r slot">
         <div class="ph">
           <div class="q" aria-hidden="true"><span class="g" data-t="+">+</span></div>
@@ -484,20 +497,19 @@ footer b::before{
   <section class="r" aria-label="Promotion rate">
     <p class="lab">[03] // PROMOTION RATE</p>
     <div class="rate-box">
-      <p class="big">$25 USD</p>
-      <p class="big">OR 10K ROBUX</p>
+      <p class="big">$15 USD</p>
+      <p class="big">OR 1K ROBUX</p>
     </div>
     <button type="button" class="btn soc" style="margin-top:28px" data-sfx data-copy="_exclipse" aria-label="Copy Discord username _exclipse">
       DISCORD: _exclipse <small aria-live="polite">COPY</small>
     </button>
 
-    <!-- Reworded Promotions Terms / Policy -->
     <div class="promo-terms">
       <div class="promo-row">
         <span class="lab">INQUIRY</span>
         <div>
           <p>Contact @_exclipse on Discord to confirm availability before booking.</p>
-          <p>PayPal payments only for USD transactions — Robux accepted for the 10K RBX option.</p>
+          <p>PayPal payments only.</p>
         </div>
       </div>
       <div class="promo-row">
@@ -531,57 +543,158 @@ footer b::before{
 </footer>
 
 <div class="mq" aria-hidden="true">
-  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $25 USD OR 10K RBX //</span>
-  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $25 USD OR 10K RBX //</span>
+  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 1K RBX //</span>
+  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 1K RBX //</span>
 </div>
 
 <script>
 const SoundEngine = (() => {
   let ctx = null;
   let master = null;
-  let humGain = null;
+  let musicGain = null;
+  let warmFilter = null;
   let enabled = false;
-  let noiseBuffer = null;
   let eqBars = [];
+  let chordTimer = null;
 
   function init() {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
+
     master = ctx.createGain();
     master.gain.value = 0.0001;
     master.connect(ctx.destination);
 
-    const len = ctx.sampleRate * 1.2;
-    noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    warmFilter = ctx.createBiquadFilter();
+    warmFilter.type = 'lowpass';
+    warmFilter.frequency.value = 1150;
+    warmFilter.Q.value = 0.6;
 
-    const o1 = ctx.createOscillator();
-    const o2 = ctx.createOscillator();
-    const lpf = ctx.createBiquadFilter();
-    humGain = ctx.createGain();
+    musicGain = ctx.createGain();
+    musicGain.gain.value = 0.62;
+    warmFilter.connect(musicGain);
+    musicGain.connect(master);
 
-    o1.type = 'sawtooth';
-    o1.frequency.value = 46;
-    o2.type = 'triangle';
-    o2.frequency.value = 46.7;
-    lpf.type = 'lowpass';
-    lpf.frequency.value = 130;
-    humGain.gain.value = 0.035;
+    startChillLoop();
+  }
 
-    o1.connect(lpf);
-    o2.connect(lpf);
-    lpf.connect(humGain);
-    humGain.connect(master);
-    o1.start();
-    o2.start();
+  function playWarmChord(t, freqs) {
+    freqs.forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.045 - i * 0.006, t + 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 4.4);
+      o.connect(g);
+      g.connect(warmFilter);
+      o.start(t);
+      o.stop(t + 4.5);
+    });
+  }
+
+  function playSoftKick(t) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(95, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.18);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.34, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(g);
+    g.connect(warmFilter);
+    o.start(t);
+    o.stop(t + 0.36);
+  }
+
+  function playSoftRim(t) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(320, t);
+    o.frequency.exponentialRampToValueAtTime(180, t + 0.04);
+    g.gain.setValueAtTime(0.07, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    o.connect(g);
+    g.connect(warmFilter);
+    o.start(t);
+    o.stop(t + 0.08);
+  }
+
+  function playShaker(t, vol) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(2800, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+    o.connect(g);
+    g.connect(warmFilter);
+    o.start(t);
+    o.stop(t + 0.03);
+  }
+
+  function playChillBass(t, freq) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    const f = ctx.createBiquadFilter();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(freq, t);
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(260, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.16, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    o.connect(f);
+    f.connect(g);
+    g.connect(warmFilter);
+    o.start(t);
+    o.stop(t + 0.9);
+  }
+
+  function startChillLoop() {
+    const stepMs = (60 / 76 / 4) * 1000;
+    let step = 0;
+
+    const chords = [
+      [110.0, 164.81, 261.63, 329.63],
+      [87.31, 130.81, 220.0, 261.63],
+      [130.81, 196.0, 261.63, 329.63],
+      [98.0, 146.83, 246.94, 293.66]
+    ];
+    const bassNotes = [55.0, 43.65, 65.41, 49.0];
+
+    clearInterval(chordTimer);
+    chordTimer = setInterval(() => {
+      if (!enabled || !ctx) return;
+      const t = ctx.currentTime + 0.02;
+
+      if (step % 32 === 0) {
+        const idx = Math.floor(step / 32) % chords.length;
+        playWarmChord(t, chords[idx]);
+      }
+
+      const s = step % 16;
+      if (s === 0 || s === 10) playSoftKick(t);
+      if (s === 4 || s === 12) playSoftRim(t);
+      if (s % 4 === 2) playShaker(t, 0.03);
+      if (s === 7 || s === 15) playShaker(t, 0.02);
+      if (s === 0 || s === 8) {
+        const idx = Math.floor(step / 16) % bassNotes.length;
+        playChillBass(t, bassNotes[idx]);
+      }
+
+      step++;
+    }, stepMs);
   }
 
   function pulseEq() {
     eqBars.forEach((b) => {
-      b.style.height = (4 + Math.random() * 9).toFixed(0) + 'px';
+      b.style.height = (4 + Math.random() * 7).toFixed(0) + 'px';
       setTimeout(() => { b.style.height = '3px'; }, 110);
     });
   }
@@ -593,7 +706,7 @@ const SoundEngine = (() => {
     enabled = on;
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
-    master.gain.linearRampToValueAtTime(on ? 0.55 : 0.0001, now + 0.12);
+    master.gain.linearRampToValueAtTime(on ? 0.8 : 0.0001, now + 0.35);
     if (on) playConfirm();
   }
 
@@ -603,67 +716,49 @@ const SoundEngine = (() => {
     const now = ctx.currentTime;
     const o = ctx.createOscillator();
     const g = ctx.createGain();
-    o.type = 'square';
-    o.frequency.setValueAtTime(980, now);
-    o.frequency.exponentialRampToValueAtTime(620, now + 0.032);
-    g.gain.setValueAtTime(0.06, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(760, now);
+    o.frequency.exponentialRampToValueAtTime(560, now + 0.03);
+    g.gain.setValueAtTime(0.04, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
     o.connect(g);
     g.connect(master);
     o.start(now);
-    o.stop(now + 0.045);
+    o.stop(now + 0.042);
   }
 
   function playClick() {
     if (!enabled || !ctx) return;
     pulseEq();
     const now = ctx.currentTime;
-
-    if (noiseBuffer) {
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuffer;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(1800, now);
-      bp.frequency.exponentialRampToValueAtTime(260, now + 0.09);
-      const ng = ctx.createGain();
-      ng.gain.setValueAtTime(0.16, now);
-      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-      src.connect(bp);
-      bp.connect(ng);
-      ng.connect(master);
-      src.start(now);
-      src.stop(now + 0.1);
-    }
-
     const o = ctx.createOscillator();
     const g = ctx.createGain();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(240, now);
-    o.frequency.exponentialRampToValueAtTime(52, now + 0.1);
-    g.gain.setValueAtTime(0.14, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(190, now);
+    o.frequency.exponentialRampToValueAtTime(60, now + 0.08);
+    g.gain.setValueAtTime(0.09, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
     o.connect(g);
     g.connect(master);
     o.start(now);
-    o.stop(now + 0.12);
+    o.stop(now + 0.1);
   }
 
   function playConfirm() {
     if (!enabled || !ctx) return;
     pulseEq();
     const now = ctx.currentTime;
-    [880, 1320].forEach((freq, i) => {
+    [660, 880].forEach((freq, i) => {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(freq, now + i * 0.055);
-      g.gain.setValueAtTime(0.08, now + i * 0.055);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.075);
+      o.frequency.setValueAtTime(freq, now + i * 0.06);
+      g.gain.setValueAtTime(0.05, now + i * 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.09);
       o.connect(g);
       g.connect(master);
-      o.start(now + i * 0.055);
-      o.stop(now + i * 0.055 + 0.08);
+      o.start(now + i * 0.06);
+      o.stop(now + i * 0.06 + 0.095);
     });
   }
 
@@ -687,7 +782,7 @@ audioBtn.addEventListener('click', () => {
   audioBtn.classList.toggle('on', next);
   audioBtn.setAttribute('aria-pressed', String(next));
   audioBtn.childNodes[0].nodeValue = next ? 'AUDIO: ON ' : 'AUDIO: OFF ';
-  hudStatus.textContent = next ? 'SIGNAL: LIVE_AUDIO' : 'SIGNAL: STANDBY';
+  hudStatus.textContent = next ? 'SIGNAL: CHILL_MODE' : 'SIGNAL: STANDBY';
 });
 
 document.querySelectorAll('a, button, .card, .ph').forEach((el) => {
@@ -827,8 +922,8 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
       ['DEADFALL', 'ONLINE'],
       ['ROGUES', 'WIP'],
       ['ZANSHIN', 'ALPHA'],
-      ['$25_USD', 'LOCKED'],
-      ['10K_RBX', 'LOCKED']
+      ['$15_USD', 'LOCKED'],
+      ['1K_RBX', 'LOCKED']
     ];
     dataBox.innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
   }
