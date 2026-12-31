@@ -107,7 +107,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 @keyframes logReveal{to{opacity:1;transform:none}}
 .entry-log b{color:var(--fg)}
 
-/* Intro Progress Bar */
+/* Intro Progress Bar (replaces enter button) */
 .intro-progress-wrap{
   width:100%;
   border:1px solid var(--fg);
@@ -182,10 +182,22 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;vertical-align:middle;margin-left:6px}
 .eq i{display:block;width:2px;height:3px;background:currentColor;transition:height .08s}
 
+.mq-top{
+  position:fixed;top:41px;left:0;right:0;z-index:55;
+  display:flex;overflow:hidden;white-space:nowrap;
+  border-bottom:1px solid var(--line);
+  background:rgba(5,5,5,.92);
+  padding:7px 0;color:var(--dim);
+  font-size:10px;letter-spacing:.16em;
+  pointer-events:none;
+}
+.mq-top span{flex:none;padding-right:2ch;animation:mqRev 24s linear infinite}
+@keyframes mqRev{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
 .hero{
   position:relative;isolation:isolate;overflow:hidden;
   min-height:100vh;
-  padding:calc(52px + var(--pad)) var(--pad) var(--pad);
+  padding:calc(84px + var(--pad)) var(--pad) var(--pad);
   display:grid;
   grid-template-rows:auto 1fr auto;
   border-bottom:1px solid var(--line);
@@ -197,7 +209,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 }
 
 .hud-dots{
-  position:absolute;top:52px;left:var(--gutter);z-index:3;
+  position:absolute;top:72px;left:var(--gutter);z-index:3;
   display:grid;grid-template-columns:repeat(14,4px);gap:4px;
   opacity:.75;pointer-events:none;
 }
@@ -206,7 +218,7 @@ h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.9
 .hud-dots span:nth-child(7n+3){background:var(--red)}
 
 .hud-table{
-  position:absolute;top:52px;right:var(--gutter);z-index:3;
+  position:absolute;top:72px;right:var(--gutter);z-index:3;
   width:min(250px,38vw);
   font-size:9px;letter-spacing:.1em;color:var(--dim);
   pointer-events:none;
@@ -267,7 +279,7 @@ h1{
 .tag b{color:var(--red)}
 
 .hud-data{
-  position:absolute;right:var(--gutter);top:144px;bottom:auto;z-index:4;
+  position:absolute;right:var(--gutter);top:166px;bottom:auto;z-index:4;
   font-size:8px;line-height:1.35;color:var(--dim);text-align:left;
   width:160px;pointer-events:none;opacity:.85;
 }
@@ -385,7 +397,7 @@ footer b::before{
   .hud-table{width:150px;font-size:8px}
   .hud-dots{grid-template-columns:repeat(9,3px)}
   .hud-data{display:none}
-  .hero{padding-top:calc(48px + var(--pad))}
+  .hero{padding-top:calc(76px + var(--pad))}
   .hero-center{padding-top:14vh}
   h1{font-size:clamp(68px,21vw,150px)}
   .promo-row{grid-template-columns:1fr;gap:6px}
@@ -416,26 +428,27 @@ footer b::before{
 @media(max-width:759px){.radar{position:relative;right:0;top:0;width:min(280px,80vw);margin:28px auto}}
 
 @keyframes blink{50%{opacity:0}}
-#intro{position:fixed;inset:0;z-index:500;background:#030303;overflow:hidden;animation:lift .9s cubic-bezier(.76,0,.24,1) 1.2s forwards}
-#intro .start{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:sink .9s cubic-bezier(.76,0,.24,1) 1.2s forwards}
-#intro .word{font:clamp(56px,14vw,190px)/1 Anton,Impact,sans-serif;animation:rise .9s cubic-bezier(.22,1,.36,1) both;text-shadow:0 0 28px rgba(255,255,255,.16)}
-#intro .line{width:min(340px,60vw);height:2px;background:var(--red);animation:draw .9s cubic-bezier(.76,0,.24,1) .2s both}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}}
-@keyframes draw{from{transform:scaleX(0)}}
-@keyframes lift{to{transform:translateY(-100%);visibility:hidden}}
-@keyframes sink{to{transform:translateY(40%);opacity:0}}
+#intro{position:fixed;inset:0;z-index:500}
+#intro .half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#030303;animation:.8s cubic-bezier(.76,0,.24,1) 1.6s forwards}
+#intro .t{top:0;animation-name:iUp}#intro .d{bottom:0;animation-name:iDown}
+#intro .word{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:clamp(56px,15vw,220px)/1 Anton,Impact,sans-serif}
+#intro .t .word{bottom:0;transform:translateY(50%)}#intro .d .word{top:0;transform:translateY(-50%)}
+#intro b{display:inline-block;font-weight:400;animation:iLetter .6s cubic-bezier(.2,.9,.2,1) calc(var(--i)*.07s) both}
+#intro .line{position:absolute;left:0;top:50%;width:100%;height:2px;margin-top:-1px;background:var(--red);box-shadow:0 0 18px var(--red);animation:iSlash .45s cubic-bezier(.76,0,.24,1) 1.15s both,iFade .35s 1.75s forwards}
+@keyframes iLetter{from{opacity:0;transform:translateY(.5em) scale(1.8) rotate(8deg);filter:blur(14px)}}
+@keyframes iSlash{from{transform:scaleX(0)}}
+@keyframes iFade{to{opacity:0}}
+@keyframes iUp{to{transform:translateY(-101%)}}
+@keyframes iDown{to{transform:translateY(101%)}}
 main{transition:opacity 1s ease,transform 1.1s cubic-bezier(.22,1,.36,1)}
 body.locked main{opacity:0;transform:translateY(48px)}
+.star{width:110px;height:2px;z-index:-1;opacity:0;pointer-events:none;background:linear-gradient(90deg,#fff,transparent);box-shadow:0 0 8px #fff6}
 </style>
 </head>
 <body class="locked">
 
 <!-- Intro -->
-<div id="intro" aria-hidden="true">
-  <canvas id="gateCanvas" aria-hidden="true"></canvas>
-  <div class="gate-scan" aria-hidden="true"></div>
-  <div class="start"><span class="word">SELF-MADE</span><span class="line"></span></div>
-</div>
+<div id="intro" aria-hidden="true"><div class="half t"><div class="word"><b style="--i:0">S</b><b style="--i:1">E</b><b style="--i:2">L</b><b style="--i:3">F</b><b style="--i:4">-</b><b style="--i:5">M</b><b style="--i:6">A</b><b style="--i:7">D</b><b style="--i:8">E</b></div></div><div class="half d"><div class="word"><b style="--i:0">S</b><b style="--i:1">E</b><b style="--i:2">L</b><b style="--i:3">F</b><b style="--i:4">-</b><b style="--i:5">M</b><b style="--i:6">A</b><b style="--i:7">D</b><b style="--i:8">E</b></div></div><span class="line"></span></div>
 
 <!-- Plus (+) cursor -->
 <div class="plus-cursor" id="plusCursor" aria-hidden="true">
@@ -455,6 +468,11 @@ body.locked main{opacity:0;transform:translateY(48px)}
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
   </div>
+</div>
+
+<div class="mq-top" aria-hidden="true">
+  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 2K RBX //</span>
+  <span>SYSTEM LOG // SELF-MADE ONLINE // KIZUNA HIGH // TOKYO HIGH // DEADFALL // ROGUES // ZANSHIN // $15 USD OR 2K RBX //</span>
 </div>
 
 <main>
@@ -502,7 +520,10 @@ body.locked main{opacity:0;transform:translateY(48px)}
       <a class="btn soc" data-sfx href="https://www.youtube.com/@RuiKagami" target="_blank" rel="noopener noreferrer">
         YOUTUBE: @RuiKagami ↗
       </a>
-      <button type="button" class="btn soc wide" data-copy="_exclipse" aria-label="Copy Discord username _exclipse">
+      <a class="btn soc" data-sfx href="https://www.instagram.com/selfmaderui/" target="_blank" rel="noopener noreferrer">
+        INSTAGRAM: @selfmaderui ↗
+      </a>
+      <button type="button" class="btn soc" data-copy="_exclipse" aria-label="Copy Discord username _exclipse">
         DISCORD: _exclipse <small aria-live="polite">COPY</small>
       </button>
     </div>
@@ -622,7 +643,7 @@ body.locked main{opacity:0;transform:translateY(48px)}
         <span class="lab">INQUIRY</span>
         <div>
           <p>Contact @_exclipse on Discord to confirm availability before booking.</p>
-          <p>PayPal payments only.</p>
+          <p>PayPal payments only for USD transactions — Robux accepted for the 2K RBX option.</p>
         </div>
       </div>
       <div class="promo-row">
@@ -661,144 +682,7 @@ body.locked main{opacity:0;transform:translateY(48px)}
 </div>
 
 <script>
-/* =========================================================
-   1. ISOLATED INTRO AUDIO (Soft Cinematic Ambient Chime)
-   ========================================================= */
-const IntroAudio = (() => {
-  let ctx = null;
-  let played = false;
-  let listenersAttached = false;
-
-  function fireChime() {
-    if (played || !ctx || ctx.state !== 'running') return;
-    played = true;
-
-    const now = ctx.currentTime;
-    const master = ctx.createGain();
-    master.gain.value = 0.55;
-    master.connect(ctx.destination);
-
-    const lpf = ctx.createBiquadFilter();
-    lpf.type = 'lowpass';
-    lpf.frequency.value = 920;
-    lpf.Q.value = 0.4;
-    lpf.connect(master);
-
-    const warmNotes = [73.42, 110.0];
-    warmNotes.forEach((f, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f, now);
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.11 - i * 0.03, now + 0.55);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
-      o.connect(g);
-      g.connect(lpf);
-      o.start(now);
-      o.stop(now + 2.0);
-    });
-
-    const padNotes = [146.83, 220.0, 329.63, 349.23];
-    padNotes.forEach((f, i) => {
-      const t = now + 0.22 + i * 0.05;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.045 - i * 0.006, t + 0.55);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.0);
-      o.connect(g);
-      g.connect(lpf);
-      o.start(t);
-      o.stop(t + 2.05);
-    });
-
-    const chimeNotes = [
-      [587.33, 1.15],
-      [440.00, 1.32],
-      [349.23, 1.49],
-      [293.66, 1.66]
-    ];
-    chimeNotes.forEach(([f, delay], i) => {
-      const t = now + delay;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.055 - i * 0.008, t + 0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
-      o.connect(g);
-      g.connect(lpf);
-      o.start(t);
-      o.stop(t + 1.2);
-    });
-
-    const air = ctx.createOscillator();
-    const airG = ctx.createGain();
-    air.type = 'sine';
-    air.frequency.setValueAtTime(880, now + 1.2);
-    air.frequency.exponentialRampToValueAtTime(440, now + 2.25);
-    airG.gain.setValueAtTime(0.0001, now + 1.2);
-    airG.gain.linearRampToValueAtTime(0.03, now + 1.45);
-    airG.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
-    air.connect(airG);
-    airG.connect(lpf);
-    air.start(now + 1.2);
-    air.stop(now + 2.4);
-  }
-
-  function tryPlay() {
-    if (played) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!ctx) ctx = new AC();
-    if (ctx.state === 'suspended') {
-      ctx.resume().then(() => {
-        if (ctx.state === 'running') fireChime();
-      }).catch(() => {});
-    } else if (ctx.state === 'running') {
-      fireChime();
-    }
-  }
-
-  function attachGestureUnlock() {
-    if (listenersAttached) return;
-    listenersAttached = true;
-    const events = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll'];
-    events.forEach(evt => {
-      window.addEventListener(evt, () => {
-        if (document.getElementById('intro')) tryPlay();
-      }, { passive: true, once: true });
-    });
-  }
-
-  function init() {
-    attachGestureUnlock();
-    setTimeout(tryPlay, 80);
-    setTimeout(tryPlay, 280);
-
-    setTimeout(() => {
-      document.body.classList.remove('locked');
-      const intro = document.getElementById('intro');
-      if (intro) intro.remove();
-      setTimeout(() => {
-        if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {});
-        ctx = null;
-      }, 1300);
-    }, 2300);
-  }
-
-  return { init };
-})();
-
-IntroAudio.init();
-
-/* =========================================================
-   2. INTRO BACKGROUND CANVAS
-   ========================================================= */
+/* Animated Intro Background Canvas */
 (function initGateCanvas(){
   const canvas = document.getElementById('gateCanvas');
   if (!canvas) return;
@@ -807,8 +691,8 @@ IntroAudio.init();
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.clientWidth || window.innerWidth;
-    h = canvas.clientHeight || window.innerHeight;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -852,16 +736,14 @@ IntroAudio.init();
       }
     }
 
-    if (document.getElementById('intro')) {
+    if (!document.getElementById('entryGate').classList.contains('opened')) {
       requestAnimationFrame(draw);
     }
   }
   requestAnimationFrame(draw);
 })();
 
-/* =========================================================
-   3. PLUS (+) CURSOR
-   ========================================================= */
+/* Plus (+) Cursor */
 (function initPlusCursor(){
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   document.documentElement.classList.add('fine');
@@ -890,15 +772,18 @@ IntroAudio.init();
   requestAnimationFrame(loop);
 })();
 
-/* =========================================================
-   4. MAIN PAGE SOUND ENGINE (Music Switch + Always-On SFX)
-   ========================================================= */
 const SoundEngine = (() => {
   let ctx = null;
   let sfxGain = null;
   let musicGain = null;
   let warmFilter = null;
   let musicEnabled = false;
+
+  let gateReady = false;
+  let gateGain = null;
+  let gateFilter = null;
+  let gateTimer = null;
+  let gateStep = 0;
 
   let eqBars = [];
   let chordTimer = null;
@@ -926,12 +811,154 @@ const SoundEngine = (() => {
     startMainLoop();
   }
 
-  function unlockSfx() {
+  /* Consistent Calm Gate Beat (60 BPM) */
+  function gateSoftSub(t, freq) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    const f = ctx.createBiquadFilter();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(185, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.19, t + 0.22);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.75);
+    o.connect(f);
+    f.connect(g);
+    g.connect(gateFilter);
+    o.start(t);
+    o.stop(t + 1.8);
+  }
+
+  function gateSoftThump(t) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(62, t);
+    o.frequency.exponentialRampToValueAtTime(35, t + 0.26);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.2, t + 0.035);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+    o.connect(g);
+    g.connect(gateFilter);
+    o.start(t);
+    o.stop(t + 0.48);
+  }
+
+  function gateGlassPing(t, freq) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.028, t + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
+    o.connect(g);
+    g.connect(gateFilter);
+    o.start(t);
+    o.stop(t + 2.2);
+  }
+
+  function gateCalmChord(t, freqs) {
+    freqs.forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.055 - i * 0.009, t + 0.95);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 5.4);
+      o.connect(g);
+      g.connect(gateFilter);
+      o.start(t);
+      o.stop(t + 5.5);
+    });
+  }
+
+  function startGateBeat() {
     init();
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
+    if (gateReady) return;
+    gateReady = true;
+
+    gateGain = ctx.createGain();
+    gateGain.gain.setValueAtTime(0.86, ctx.currentTime);
+    gateGain.connect(ctx.destination);
+
+    gateFilter = ctx.createBiquadFilter();
+    gateFilter.type = 'lowpass';
+    gateFilter.frequency.value = 700;
+    gateFilter.Q.value = 0.5;
+    gateFilter.connect(gateGain);
+
+    const chords = [
+      [146.83, 220.0, 349.23, 440.0],
+      [130.81, 196.0, 329.63, 392.0],
+      [116.54, 174.61, 293.66, 349.23],
+      [110.0, 164.81, 261.63, 329.63]
+    ];
+    const bass = [73.42, 65.41, 58.27, 55.0];
+    const pingNotes = [587.33, 698.46, 880.0, 1046.5];
+    const stepMs = (60 / 60 / 4) * 1000;
+
+    gateStep = 0;
+    clearInterval(gateTimer);
+    gateTimer = setInterval(() => {
+      if (!gateReady || !ctx || ctx.state !== 'running') return;
+      const t = ctx.currentTime + 0.02;
+      const step = gateStep;
+
+      if (step % 64 === 0) {
+        const idx = Math.floor(step / 64) % chords.length;
+        gateCalmChord(t, chords[idx]);
+      }
+
+      const s = step % 32;
+      if (s === 0) {
+        const idx = Math.floor(step / 32) % bass.length;
+        gateSoftSub(t, bass[idx]);
+      }
+      if (s === 0 || s === 16) gateSoftThump(t);
+      if (s === 12 || s === 28) {
+        gateGlassPing(t, pingNotes[Math.floor(Math.random() * pingNotes.length)]);
+      }
+
+      gateStep++;
+    }, stepMs);
   }
 
+  function stopGateBeat() {
+    gateReady = false;
+    clearInterval(gateTimer);
+    if (ctx && gateGain) {
+      gateGain.gain.cancelScheduledValues(ctx.currentTime);
+      gateGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+    }
+  }
+
+  function playEntryChime() {
+    init();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, now + i * 0.08);
+      g.gain.setValueAtTime(0.0001, now + i * 0.08);
+      g.gain.linearRampToValueAtTime(0.18, now + i * 0.08 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.58);
+      o.connect(g);
+      g.connect(sfxGain);
+      o.start(now + i * 0.08);
+      o.stop(now + i * 0.08 + 0.62);
+    });
+  }
+
+  /* Main Site Beat (76 BPM) */
   function playWarmChord(t, freqs) {
     freqs.forEach((freq, i) => {
       const o = ctx.createOscillator();
@@ -1044,6 +1071,7 @@ const SoundEngine = (() => {
     }, stepMs);
   }
 
+  /* SFX Always On */
   function pulseEq() {
     eqBars.forEach((b) => {
       b.style.height = (4 + Math.random() * 7).toFixed(0) + 'px';
@@ -1052,7 +1080,6 @@ const SoundEngine = (() => {
   }
 
   function playHover() {
-    unlockSfx();
     if (!ctx || ctx.state !== 'running') return;
     pulseEq();
     const now = ctx.currentTime;
@@ -1070,8 +1097,9 @@ const SoundEngine = (() => {
   }
 
   function playClick() {
-    unlockSfx();
-    if (!ctx || ctx.state !== 'running') return;
+    init();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume();
     pulseEq();
     const now = ctx.currentTime;
     const o = ctx.createOscillator();
@@ -1088,8 +1116,9 @@ const SoundEngine = (() => {
   }
 
   function playConfirm() {
-    unlockSfx();
-    if (!ctx || ctx.state !== 'running') return;
+    init();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume();
     pulseEq();
     const now = ctx.currentTime;
     [660, 880].forEach((freq, i) => {
@@ -1119,7 +1148,10 @@ const SoundEngine = (() => {
 
   window.__soundEngine = {
     setMusicEnabled,
-    unlockSfx,
+    startGateBeat,
+    stopGateBeat,
+    playEntryChime,
+    get gateReady() { return gateReady; },
     get musicEnabled() { return musicEnabled; },
     playHover,
     playClick,
@@ -1128,10 +1160,6 @@ const SoundEngine = (() => {
   };
   return window.__soundEngine;
 })();
-
-['pointerdown','pointermove','keydown','touchstart','scroll'].forEach(evt => {
-  window.addEventListener(evt, () => SoundEngine.unlockSfx(), { passive: true, once: true });
-});
 
 const audioBtn = document.getElementById('audioToggle');
 const hudStatus = document.getElementById('hudStatus');
@@ -1164,9 +1192,6 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
   });
 });
 
-/* =========================================================
-   5. HERO SIGNAL CANVAS
-   ========================================================= */
 (function initSignalCanvas() {
   const canvas = document.getElementById('signalCanvas');
   const ctx = canvas.getContext('2d');
@@ -1349,6 +1374,40 @@ let seen=false;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(glo
   const W=globe.width=globe.clientWidth,H=globe.height=globe.clientHeight,R=Math.min(W,H)*.48,c=Math.cos(t/5000),q=Math.sin(t/5000);
   pts.forEach(([x,y,z],i)=>{const red=i%89===0,k=red?5:2;gx.fillStyle=red?'#ff1e1e':`rgba(255,255,255,${(x*q+z*c+1.2)/3})`;gx.fillRect(W/2+(x*c-z*q)*R,H/2+y*R,k,k)});
 })(0);
+
+/* Intro: plays by itself. The chime only sounds where the browser allows it without a click. */
+(()=>{
+const C=window.AudioContext||window.webkitAudioContext;
+if(C){
+  const ac=new C();ac.resume();
+  setTimeout(()=>{
+    if(ac.state!=='running'){ac.close();return}
+    const t=ac.currentTime+.02;
+    [[146.8,0],[220,.05],[293.7,.1],[440,.25],[587.3,.45],[880,.65]].forEach(([f,d])=>{
+      const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(f>400?.05:.12,t+d+.35);g.gain.exponentialRampToValueAtTime(.0001,t+2.1);
+      o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+2.2);
+    });
+    setTimeout(()=>ac.close(),2400);
+  },150);
+}
+setTimeout(()=>document.body.classList.remove('locked'),1600);
+setTimeout(()=>document.getElementById('intro').remove(),2450);
+})();
+
+/* Shooting stars behind the content; the hero needs its own because its canvas covers the page background */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const hero=document.querySelector('.hero');
+  (function star(){
+    setTimeout(star,120+Math.random()*400);
+    if(document.hidden)return;
+    const e=document.createElement('i'),inHero=scrollY<hero.offsetHeight/2,d=250+Math.random()*350;
+    e.className='star';e.style.position=inHero?'absolute':'fixed';
+    e.style.left=20+Math.random()*80+'%';e.style.top=Math.random()*60+'%';
+    (inHero?hero:document.body).append(e);
+    e.animate([{transform:'rotate(-35deg)',opacity:0},{opacity:1,offset:.2},{transform:`rotate(-35deg) translateX(${-d}px)`,opacity:0}],{duration:700+Math.random()*700,easing:'ease-in'}).onfinish=()=>e.remove();
+  })();
+}
 </script>
 </body>
 </html>
